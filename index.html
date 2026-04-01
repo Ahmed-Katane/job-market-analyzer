@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IT Job Opportunity Analyzer — France & Morocco</title>
+<style>
+:root {
+  --color-text-primary: #e8e8e8;
+  --color-text-secondary: #a0a0a0;
+  --color-text-tertiary: #707070;
+  --color-background-primary: #1a1a1a;
+  --color-background-secondary: #252525;
+  --color-border-secondary: #3a3a3a;
+  --color-border-tertiary: #2e2e2e;
+  --border-radius-md: 8px;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', 'Consolas', monospace;
+}
+body {
+  background: var(--color-background-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  margin: 0;
+  padding: 1.5rem;
+  line-height: 1.5;
+}
+a { color: #5b9bd5; }
+</style>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+h1 { font-size: 17px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 4px; }
+.sub { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 1.2rem; line-height: 1.6; }
+.section-label { font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.07em; color: var(--color-text-tertiary); margin-bottom: 8px; margin-top: 1.2rem; }
+.btn { display: inline-block; padding: 7px 16px; font-size: 13px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); cursor: pointer; background: transparent; color: var(--color-text-primary); font-family: var(--font-sans); }
+.btn:hover { background: var(--color-background-secondary); }
+.btn-sm { padding: 3px 10px; font-size: 11px; }
+.btn-primary { background: var(--color-text-primary); color: var(--color-background-primary); border-color: transparent; font-weight: 500; }
+.btn-primary:hover { opacity: 0.85; background: var(--color-text-primary); }
+.role-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 2px; }
+.role-lbl { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); cursor: pointer; padding: 4px 6px; border-radius: 4px; }
+.role-lbl:hover { background: var(--color-background-secondary); color: var(--color-text-primary); }
+.edit-wrap { overflow-x: auto; }
+table.cfg { width: 100%; border-collapse: collapse; font-size: 12px; }
+table.cfg th { text-align: left; padding: 5px 8px; font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
+table.cfg td { padding: 4px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); }
+table.cfg tr:last-child td { border-bottom: none; }
+table.cfg input[type=number] { width: 72px; font-size: 11px; padding: 2px 5px; text-align: right; border: 0.5px solid var(--color-border-secondary); border-radius: 4px; background: var(--color-background-primary); color: var(--color-text-primary); font-family: var(--font-sans); }
+.note { font-size: 11px; color: var(--color-text-secondary); background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 8px 12px; line-height: 1.6; margin-bottom: 1rem; }
+.pb-wrap { height: 4px; background: var(--color-background-secondary); border-radius: 2px; margin: 8px 0 4px; }
+.pb-fill { height: 100%; background: #378ADD; border-radius: 2px; transition: width 0.35s; }
+.logbox { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 10px 12px; font-size: 11px; font-family: var(--font-mono); max-height: 260px; overflow-y: auto; }
+.res-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+.country-hdr { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 10px; }
+table.res { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+table.res th { text-align: left; padding: 4px 6px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 500; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); white-space: nowrap; }
+table.res td { padding: 6px 6px; border-bottom: 0.5px solid var(--color-border-tertiary); color: var(--color-text-primary); vertical-align: middle; }
+table.res tr:last-child td { border-bottom: none; }
+.sbar { display: inline-block; height: 7px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+.url-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.url-table th { text-align: left; padding: 4px 8px; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); }
+.url-table td { padding: 5px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: middle; }
+.url-table tr:last-child td { border-bottom: none; }
+.url-table input[type=number] { width: 80px; font-size: 12px; padding: 3px 6px; border: 0.5px solid var(--color-border-secondary); border-radius: 4px; background: var(--color-background-primary); color: var(--color-text-primary); font-family: var(--font-sans); }
+.url-table a { color: #5b9bd5; font-size: 11px; text-decoration: none; white-space: nowrap; }
+.url-table a:hover { text-decoration: underline; }
+.q-tag { font-size: 10px; color: var(--color-text-tertiary); font-family: var(--font-mono); }
+</style>
+
+<div id="root" style="padding: 0.75rem 0;">
+
+<div id="s-config">
+  <h1>IT Job Opportunity Analyzer 🇫🇷 🇲🇦</h1>
+  <div class="sub">Queries now use short bilingual keywords to catch both French and English job titles.</div>
+  <div class="note"><strong style="color:var(--color-text-primary);">Formula:</strong> Score = (job count ÷ demand) × (salary ÷ normalizer). Higher = more openings relative to competition, weighted by pay.</div>
+
+  <div class="section-label">Roles to include</div>
+  <div class="role-grid" id="role-grid"></div>
+  <div style="margin:8px 0 0;display:flex;gap:6px;">
+    <button class="btn btn-sm" onclick="toggleAll(true)">All</button>
+    <button class="btn btn-sm" onclick="toggleAll(false)">None</button>
+  </div>
+
+  <div class="section-label">Demand &amp; salary per country <span style="font-weight:400;text-transform:none;letter-spacing:0;font-size:10px;">(edit freely)</span></div>
+  <div class="note">Demand 1–100: how saturated is the applicant pool in that country? Lower = less competition = better score.</div>
+  <div class="edit-wrap">
+    <table class="cfg"><thead>
+      <tr><th>Role</th><th>🇫🇷 Demand</th><th>🇫🇷 Salary (€)</th><th>🇲🇦 Demand</th><th>🇲🇦 Salary (MAD)</th></tr>
+    </thead><tbody id="cfg-tbody"></tbody></table>
+  </div>
+
+  <div style="margin-top:1.2rem;display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="btn btn-primary" onclick="go('manual')">Enter counts manually →</button>
+    <button class="btn" onclick="go('auto')">Try auto-fetch</button>
+  </div>
+</div>
+
+<div id="s-manual" style="display:none; padding: 0.75rem 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+    <h1>Manual count entry</h1>
+    <button class="btn btn-sm" onclick="go('config')">← Back</button>
+  </div>
+  <div class="note">Click each link — it opens the API in your browser — read the <code>"count"</code> number at the very start — type it in the box. You have ~10 requests/hour free. Come back after 30 min if throttled.</div>
+  <div class="edit-wrap">
+    <table class="url-table"><thead>
+      <tr><th>Role</th><th>Query keyword</th><th>🇫🇷 link</th><th>🇫🇷 count</th><th>🇲🇦 link</th><th>🇲🇦 count</th></tr>
+    </thead><tbody id="url-tbody"></tbody></table>
+  </div>
+  <div style="margin-top:1rem;display:flex;gap:8px;flex-wrap:wrap;">
+    <button class="btn btn-primary" onclick="calcManual()">Calculate scores →</button>
+    <button class="btn btn-sm" onclick="go('config')">← Back</button>
+  </div>
+</div>
+
+<div id="s-auto" style="display:none; padding: 0.75rem 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
+    <h1>Auto-fetch</h1>
+    <button class="btn btn-sm" onclick="go('config')">← Back</button>
+  </div>
+  <div class="note" style="margin-bottom:10px;">Test first. If throttled, switch to manual and wait ~30 min.</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+    <button class="btn" onclick="testProxy()">Test proxy</button>
+    <button class="btn btn-primary" id="fetch-btn" onclick="startFetch()" disabled>Fetch all data →</button>
+    <button class="btn btn-sm" onclick="go('manual')">Switch to manual</button>
+  </div>
+  <div id="test-result" style="font-size:12px;margin-top:8px;color:var(--color-text-secondary);"></div>
+  <div class="pb-wrap" style="margin-top:12px;"><div class="pb-fill" id="pb" style="width:0%"></div></div>
+  <div style="font-size:11px;color:var(--color-text-secondary);margin:4px 0 8px;" id="pb-txt"></div>
+  <div class="logbox" id="logbox"></div>
+</div>
+
+<div id="s-results" style="display:none; padding: 0.75rem 0;">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:8px;">
+    <h1>Opportunity scores</h1>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-sm" onclick="go('config')">← Reconfigure</button>
+      <button class="btn btn-sm" onclick="go('manual')">← Edit counts</button>
+    </div>
+  </div>
+  <div class="res-grid">
+    <div>
+      <div class="country-hdr">🇫🇷 France</div>
+      <div style="position:relative;width:100%;" id="wrap-fr"><canvas id="chart-fr"></canvas></div>
+      <div id="tbl-fr"></div>
+    </div>
+    <div>
+      <div class="country-hdr">🇲🇦 Morocco</div>
+      <div style="position:relative;width:100%;" id="wrap-ma"><canvas id="chart-ma"></canvas></div>
+      <div id="tbl-ma"></div>
+    </div>
+  </div>
+  <div class="note" style="margin-top:1.2rem;">Counts are raw API totals — some re-indexed duplicates exist but affect all roles equally so rankings still hold. Morocco has fewer indexed listings than France by nature of API coverage.</div>
+</div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const ROLES = [
+  { id:'backend',   label:'Backend Developer',         q:'backend',          dFR:25, sFR:48000,  dMA:30, sMA:180000 },
+  { id:'frontend',  label:'Frontend Developer',        q:'frontend',         dFR:35, sFR:42000,  dMA:42, sMA:160000 },
+  { id:'fullstack', label:'Fullstack Developer',       q:'full stack',       dFR:42, sFR:50000,  dMA:48, sMA:200000 },
+  { id:'mobile',    label:'Mobile Developer',          q:'mobile',           dFR:20, sFR:45000,  dMA:26, sMA:170000 },
+  { id:'dataeng',   label:'Data Engineer',             q:'data engineer',    dFR:30, sFR:54000,  dMA:25, sMA:205000 },
+  { id:'dataan',    label:'Data Analyst',              q:'data analyst',     dFR:48, sFR:40000,  dMA:42, sMA:150000 },
+  { id:'datasci',   label:'Data Scientist',            q:'data scientist',   dFR:36, sFR:56000,  dMA:32, sMA:215000 },
+  { id:'mleng',     label:'AI / ML Engineer',          q:'machine learning', dFR:52, sFR:65000,  dMA:42, sMA:225000 },
+  { id:'cloud',     label:'Cloud Engineer',            q:'cloud',            dFR:30, sFR:60000,  dMA:20, sMA:215000 },
+  { id:'devops',    label:'DevOps / SRE',              q:'devops',           dFR:26, sFR:58000,  dMA:20, sMA:205000 },
+  { id:'sysadmin',  label:'Sysadmin / Infra Admin',    q:'administrateur',   dFR:18, sFR:38000,  dMA:24, sMA:120000 },
+  { id:'network',   label:'Network Engineer',          q:'réseau',           dFR:20, sFR:43000,  dMA:26, sMA:140000 },
+  { id:'cyber',     label:'Cybersecurity / Blue Team', q:'cybersecurit',     dFR:36, sFR:52000,  dMA:30, sMA:175000 },
+  { id:'soc',       label:'SOC Analyst',               q:'soc',              dFR:22, sFR:44000,  dMA:20, sMA:155000 },
+  { id:'sapdev',    label:'SAP Developer',             q:'sap',              dFR:11, sFR:60000,  dMA:13, sMA:235000 },
+  { id:'sapcon',    label:'SAP Consultant',            q:'sap consultant',   dFR:12, sFR:64000,  dMA:14, sMA:255000 },
+  { id:'itsup',     label:'IT Support / Helpdesk',     q:'support informat', dFR:28, sFR:27000,  dMA:34, sMA:88000  },
+];
+
+const PROXIES = [
+  url => `https://corsproxy.io/?${encodeURIComponent(url)}`,
+  url => `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`,
+  url => `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`,
+];
+
+let workingProxy = null;
+let cancelled = false;
+const manualCounts = { FR: {}, MA: {} };
+const cfg = {
+  sel: new Set(ROLES.map(r => r.id)),
+  d: Object.fromEntries(ROLES.map(r => [r.id, { FR: r.dFR, MA: r.dMA }])),
+  s: Object.fromEntries(ROLES.map(r => [r.id, { FR: r.sFR, MA: r.sMA }])),
+};
+let results = { FR: {}, MA: {} };
+let charts = {};
+
+function buildConfig() {
+  const grid = document.getElementById('role-grid');
+  ROLES.forEach(r => {
+    const lbl = document.createElement('label');
+    lbl.className = 'role-lbl';
+    const cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.checked = true; cb.id = 'cb-' + r.id;
+    cb.onchange = () => cfg.sel[cb.checked ? 'add' : 'delete'](r.id);
+    lbl.appendChild(cb);
+    lbl.appendChild(document.createTextNode(r.label));
+    grid.appendChild(lbl);
+  });
+  const tbody = document.getElementById('cfg-tbody');
+  ROLES.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-weight:500;">${r.label}</td>
+      <td><input type="number" min="1" max="100" step="1" value="${r.dFR}" onchange="cfg.d['${r.id}'].FR=+this.value||1"></td>
+      <td><input type="number" min="0" step="1000" value="${r.sFR}" onchange="cfg.s['${r.id}'].FR=+this.value||0"></td>
+      <td><input type="number" min="1" max="100" step="1" value="${r.dMA}" onchange="cfg.d['${r.id}'].MA=+this.value||1"></td>
+      <td><input type="number" min="0" step="5000" value="${r.sMA}" onchange="cfg.s['${r.id}'].MA=+this.value||0"></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function buildManualTable() {
+  const tbody = document.getElementById('url-tbody');
+  tbody.innerHTML = '';
+  const active = ROLES.filter(r => cfg.sel.has(r.id));
+  active.forEach(r => {
+    const base = 'https://jobdataapi.com/api/jobs/?description_off=true&title=';
+    const frUrl = base + encodeURIComponent(r.q) + '&country_code=FR';
+    const maUrl = base + encodeURIComponent(r.q) + '&country_code=MA';
+    const frVal = manualCounts.FR[r.id] !== undefined ? manualCounts.FR[r.id] : '';
+    const maVal = manualCounts.MA[r.id] !== undefined ? manualCounts.MA[r.id] : '';
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td style="font-weight:500;font-size:12px;">${r.label}</td>
+      <td><span class="q-tag">${r.q}</span></td>
+      <td><a href="${frUrl}" target="_blank">open →</a></td>
+      <td><input type="number" min="0" step="1" value="${frVal}" placeholder="→" onchange="manualCounts.FR['${r.id}']=+this.value" id="inp-FR-${r.id}"></td>
+      <td><a href="${maUrl}" target="_blank">open →</a></td>
+      <td><input type="number" min="0" step="1" value="${maVal}" placeholder="→" onchange="manualCounts.MA['${r.id}']=+this.value" id="inp-MA-${r.id}"></td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+function toggleAll(v) {
+  ROLES.forEach(r => {
+    const cb = document.getElementById('cb-' + r.id);
+    if (cb) cb.checked = v;
+    cfg.sel[v ? 'add' : 'delete'](r.id);
+  });
+}
+
+function go(screen) {
+  ['config','manual','auto','results'].forEach(s => {
+    document.getElementById('s-' + s).style.display = s === screen ? '' : 'none';
+  });
+  if (screen === 'manual') buildManualTable();
+}
+
+function calcManual() {
+  const active = ROLES.filter(r => cfg.sel.has(r.id));
+  results = { FR: {}, MA: {} };
+  active.forEach(r => {
+    results.FR[r.id] = manualCounts.FR[r.id] !== undefined ? manualCounts.FR[r.id] : null;
+    results.MA[r.id] = manualCounts.MA[r.id] !== undefined ? manualCounts.MA[r.id] : null;
+  });
+  renderResults();
+}
+
+async function tryFetch(apiUrl) {
+  if (workingProxy !== null) {
+    const res = await fetch(PROXIES[workingProxy](apiUrl));
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    if (data && data.detail) throw new Error(data.detail);
+    if (typeof data.count !== 'number') throw new Error('bad response');
+    return data.count;
+  }
+  for (let i = 0; i < PROXIES.length; i++) {
+    try {
+      const res = await fetch(PROXIES[i](apiUrl));
+      if (!res.ok) continue;
+      const data = await res.json();
+      if (typeof data.count === 'number') { workingProxy = i; return data.count; }
+    } catch(e) {}
+  }
+  throw new Error('All proxies failed — use manual mode');
+}
+
+async function testProxy() {
+  const el = document.getElementById('test-result');
+  el.style.color = 'var(--color-text-secondary)';
+  el.textContent = 'Testing...';
+  workingProxy = null;
+  try {
+    const count = await tryFetch('https://jobdataapi.com/api/jobs/?country_code=FR&title=devops&description_off=true');
+    el.textContent = `✓ Works! Found ${count.toLocaleString()} results. You can fetch all data.`;
+    el.style.color = '#1D9E75';
+    document.getElementById('fetch-btn').disabled = false;
+  } catch(e) {
+    el.textContent = `✗ ${e.message}. Use manual mode instead.`;
+    el.style.color = '#E24B4A';
+  }
+}
+
+function addLog(msg, color) {
+  const box = document.getElementById('logbox');
+  const d = document.createElement('div');
+  d.style.cssText = `color:${color||'var(--color-text-secondary)'};padding:1px 0;`;
+  d.textContent = msg;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function startFetch() {
+  cancelled = false;
+  document.getElementById('logbox').innerHTML = '';
+  results = { FR: {}, MA: {} };
+  const active = ROLES.filter(r => cfg.sel.has(r.id));
+  const tasks = [];
+  ['FR','MA'].forEach(c => active.forEach(r => tasks.push({c,r})));
+  for (let i = 0; i < tasks.length; i++) {
+    if (cancelled) { addLog('Cancelled.', '#E24B4A'); return; }
+    const {c,r} = tasks[i];
+    document.getElementById('pb').style.width = Math.round(i/tasks.length*100)+'%';
+    document.getElementById('pb-txt').textContent = `${i+1}/${tasks.length} · ${c} · ${r.label}`;
+    const api = `https://jobdataapi.com/api/jobs/?country_code=${c}&title=${encodeURIComponent(r.q)}&description_off=true`;
+    try {
+      const count = await tryFetch(api);
+      results[c][r.id] = count;
+      addLog(`✓ ${c} · ${r.label} ("${r.q}"): ${count.toLocaleString()}`, '#1D9E75');
+    } catch(e) {
+      results[c][r.id] = null;
+      addLog(`✗ ${c} · ${r.label}: ${e.message}`, '#E24B4A');
+    }
+    if (i < tasks.length-1) await new Promise(ok => setTimeout(ok, 2500));
+  }
+  document.getElementById('pb').style.width = '100%';
+  document.getElementById('pb-txt').textContent = 'Done!';
+  await new Promise(ok => setTimeout(ok, 400));
+  renderResults();
+}
+
+function renderResults() {
+  go('results');
+  ['FR','MA'].forEach(c => {
+    const normalizer = c==='FR' ? 1000 : 10000;
+    const active = ROLES.filter(r => cfg.sel.has(r.id));
+    const rows = active.map(r => {
+      const count = results[c][r.id] ?? 0;
+      const demand = cfg.d[r.id][c]||1;
+      const salary = cfg.s[r.id][c]||0;
+      const sc = Math.round((count/demand)*(salary/normalizer));
+      return {label:r.label, count, demand, salary, sc, failed: results[c][r.id]===null};
+    }).sort((a,b) => b.sc-a.sc);
+
+    const cl = c.toLowerCase();
+    if (charts[c]) { charts[c].destroy(); charts[c]=null; }
+    const wrap = document.getElementById('wrap-'+cl);
+    wrap.style.height = Math.max(160, rows.length*28+56)+'px';
+
+    charts[c] = new Chart(document.getElementById('chart-'+cl), {
+      type:'bar',
+      data:{ labels:rows.map(r=>r.label), datasets:[{data:rows.map(r=>r.sc), backgroundColor:rows.map((_,i)=>`hsl(${210-(i/rows.length)*60},55%,${47+(i/rows.length)*13}%)`), borderRadius:3}]},
+      options:{ indexAxis:'y', responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false}, tooltip:{callbacks:{label:ctx=>' Score: '+ctx.parsed.x.toLocaleString()}}},
+        scales:{x:{grid:{color:'rgba(128,128,128,0.1)'},ticks:{font:{size:10}}},y:{ticks:{font:{size:11}}}}}
+    });
+
+    const cur = c==='FR'?'€':''; const unit = c==='FR'?'k':'k MAD';
+    const maxSc = rows[0]?.sc||1;
+    let html = `<table class="res"><thead><tr><th>#</th><th>Role</th><th>Jobs</th><th>Demand</th><th>Salary</th><th>Score ↓</th></tr></thead><tbody>`;
+    rows.forEach((r,i) => {
+      const bw = Math.round((r.sc/maxSc)*52);
+      const medal = i===0?'🥇':i===1?'🥈':i===2?'🥉':`${i+1}.`;
+      const countStr = r.failed ? '<span style="color:#E24B4A">✗</span>' : r.count===0 ? '<span style="color:var(--color-text-tertiary)">0</span>' : r.count.toLocaleString();
+      html += `<tr>
+        <td style="color:var(--color-text-tertiary);font-size:11px;">${medal}</td>
+        <td style="font-weight:500;">${r.label}</td>
+        <td>${countStr}</td>
+        <td style="color:var(--color-text-secondary);">${r.demand}/100</td>
+        <td style="color:var(--color-text-secondary);white-space:nowrap;">${cur}${(r.salary/1000).toFixed(0)}${unit}</td>
+        <td style="white-space:nowrap;"><span class="sbar" style="width:${bw}px;background:hsl(${210-(i/rows.length)*60},55%,50%);"></span><strong>${r.sc.toLocaleString()}</strong></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('tbl-'+cl).innerHTML = html;
+  });
+}
+
+buildConfig();
+</script>
+</body>
+</html>
